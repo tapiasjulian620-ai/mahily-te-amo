@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Perdóname Mahily Marisol</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+#inicio{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+cursor:pointer;
+}
+
+#contenido{
+display:none;
+padding-top:80px;
+}
+
+h1{
+font-size:40px;
+animation:fade 2s;
+}
+
+.carta{
+background:#111;
+width:80%;
+margin:auto;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 20px #00cfff;
+display:none;
+animation:fade 2s;
+}
+
+img{
+width:250px;
+border-radius:20px;
+margin-top:20px;
+}
+
+.corazon{
+position:absolute;
+animation:subir 5s linear infinite;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;}
+}
+
+@keyframes subir{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="inicio" onclick="entrar()">
+🩵 Toca la pantalla...
+</div>
+
+<div id="contenido">
+
+<h1>Perdóname, MAHILY MARISOL 💔</h1>
+
+<img src="TAPIAS">
+
+<br><br>
+
+<button onclick="mostrarCarta()">Abrir mi corazón</button>
+
+<div class="carta" id="carta">
+<p>
+No vine a justificarme.  
+Solo quiero decirte que entendí mis errores.  
+
+Te extraño…  
+y aunque suene simple, de verdad quiero hacerlo mejor.  
+
+No quiero volver al pasado,  
+quiero construir algo mejor contigo.  
+
+Si aún hay una pequeña oportunidad…  
+yo sigo aquí 🩵
+</p>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function entrar(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("contenido").style.display="block";
+document.getElementById("music").play();
+}
+
+function mostrarCarta(){
+document.getElementById("carta").style.display="block";
+}
+
+function corazones(){
+let h=document.createElement("div");
+h.className="corazon";
+h.innerHTML="🩵";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(corazones,400);
+
+</script>
+
+</body>
+</html>
